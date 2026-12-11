@@ -93,8 +93,11 @@ check('filterSeverities exact set') {
 
 println '== Sorting =='
 check('natural order: severity DESC then CVSS DESC then CVE ASC') {
-    def sorted = merged.sorted().allVulnerabilities
-    assertEq sorted*.cveID, ['CVE-1', 'CVE-3', 'CVE-4', 'CVE-2', 'CVE-5'] // CRIT, HIGH, MED, LOW, UNKNOWN
+    // sorted() orders each target's findings; sortedVulnerabilities is the global flat view
+    assertEq merged.sorted().sortedVulnerabilities*.cveID,
+            ['CVE-1', 'CVE-3', 'CVE-4', 'CVE-2', 'CVE-5'] // CRIT, HIGH, MED, LOW, UNKNOWN
+    assertEq merged.targets.find { it.name == 'img-a' }.vulnerabilities*.cveID,
+            ['CVE-1', 'CVE-3', 'CVE-2', 'CVE-5']
 }
 
 println '== Serialization =='

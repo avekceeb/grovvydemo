@@ -30,6 +30,13 @@ class MergedTrivyReport implements Serializable {
         targets.collectMany { it.vulnerabilities }
     }
 
+    /** Globally sorted flat view of every finding (severity DESC, CVSS DESC, CVE ASC). */
+    List<Vulnerability> getSortedVulnerabilities() {
+        List<Vulnerability> all = new ArrayList<Vulnerability>(allVulnerabilities)
+        Collections.sort(all)
+        all
+    }
+
     int getTotalVulnerabilityCount() {
         targets.sum(0) { ScanTarget t -> t.vulnerabilities.size() } as int
     }

@@ -26,11 +26,13 @@ String minSev = null, maxSev = null, out = null, bin = null
 List<String> argsl = args as List
 for (int i = 0; i < argsl.size(); i++) {
     String a = argsl[i]
+    boolean takesValue = a in ['--min-severity', '--max-severity', '-o', '--out', '--bin']
+    String value = (takesValue && i + 1 < argsl.size()) ? argsl[++i] : null
     switch (a) {
-        case '--min-severity': minSev = argsl[++]; break
-        case '--max-severity': maxSev = argsl[++]; break
-        case ['-o', '--out'] as List: out = argsl[++]; break
-        case '--bin': bin = argsl[++]; break
+        case '--min-severity': minSev = value; break
+        case '--max-severity': maxSev = value; break
+        case ['-o', '--out'] as List: out = value; break
+        case '--bin': bin = value; break
         case ['-h', '--help'] as List: usage()
         default: inputs << a
     }
